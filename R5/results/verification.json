@@ -1,0 +1,9 @@
+{
+  "rl_runs": 54,
+  "traditional_runs": 45,
+  "audited_rl_hours": 315360,
+  "checkpoint_replay_hours": 1296,
+  "max_balance_kwh": 0.0,
+  "max_soc_residual": 5.551115123125783e-17,
+  "hard_feasible_evaluations": 345
+}

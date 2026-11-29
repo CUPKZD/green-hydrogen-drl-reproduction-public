@@ -1,0 +1,38 @@
+{
+  "variants": [
+    "soft2",
+    "soft_pv_service",
+    "econ_base",
+    "econ_forecast"
+  ],
+  "selection": "July only",
+  "rule": "Extend both soft arms if either service rate <90%; extend both economic PPO arms if either below MPC battery value",
+  "steps": 98304,
+  "mpc_july_battery_value_krw": 3038.2478997703283,
+  "july_means": {
+    "econ_base": {
+      "active_mae_kwh": 0.0,
+      "tracking_rate": 1.0,
+      "off_demand_kwh": 0.0,
+      "battery_adjusted_cash": -261.9055221597902
+    },
+    "econ_forecast": {
+      "active_mae_kwh": 0.0,
+      "tracking_rate": 1.0,
+      "off_demand_kwh": 0.0,
+      "battery_adjusted_cash": -70185.4456769258
+    },
+    "soft2": {
+      "active_mae_kwh": 60.034193670676075,
+      "tracking_rate": 0.4901234567901234,
+      "off_demand_kwh": 0.0,
+      "battery_adjusted_cash": -755500.5133791991
+    },
+    "soft_pv_service": {
+      "active_mae_kwh": 52.56118891231807,
+      "tracking_rate": 0.5160493827160494,
+      "off_demand_kwh": 0.0,
+      "battery_adjusted_cash": -809900.7956452133
+    }
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "blocks": {
+    "train": {
+      "source": "R3\\results\\main\\data\\train.csv",
+      "source_sha256": "574c3ed940ce418f4862d88ac78f4642392f1b01a6eefce15572b21de9f95b29",
+      "sha256": "574c3ed940ce418f4862d88ac78f4642392f1b01a6eefce15572b21de9f95b29",
+      "hours": 720,
+      "first": "2023-06-01 00:30:00+09:00",
+      "last": "2023-06-30 23:30:00+09:00"
+    },
+    "july": {
+      "source": "R3\\results\\main\\data\\july.csv",
+      "source_sha256": "40c19bd7704bf04c19c71bfb7fea088146031748aa310091e314dc365258b63a",
+      "sha256": "40c19bd7704bf04c19c71bfb7fea088146031748aa310091e314dc365258b63a",
+      "hours": 720,
+      "first": "2023-07-01 00:30:00+09:00",
+      "last": "2023-07-30 23:30:00+09:00"
+    },
+    "august": {
+      "source": "R3\\results\\main\\data\\august.csv",
+      "source_sha256": "d5972eb63dd457bb30e113c2ae79cd880cd330ac0aac1547e36b364e1235f835",
+      "sha256": "d5972eb63dd457bb30e113c2ae79cd880cd330ac0aac1547e36b364e1235f835",
+      "hours": 720,
+      "first": "2023-08-01 00:30:00+09:00",
+      "last": "2023-08-30 23:30:00+09:00"
+    },
+    "september": {
+      "source": "R3\\results\\main\\data\\september.csv",
+      "source_sha256": "58585ceaadc2e10f5da1abc645698efa7408ca22c90eef52e0cea596ae88c9be",
+      "sha256": "58585ceaadc2e10f5da1abc645698efa7408ca22c90eef52e0cea596ae88c9be",
+      "hours": 720,
+      "first": "2023-09-01 00:30:00+09:00",
+      "last": "2023-09-30 23:30:00+09:00"
+    },
+    "october": {
+      "seed": 510,
+      "PV_sha256": "fe8880d80627218a1c3dc96e347039f7a8554c8e568424292d71c22482125c2f",
+      "SMP_text_sha256": "8dfa1b3a51132c14f415c7891134ae3fc62ef27745490a7f6fd80ba1dac05c28",
+      "source": "2023 PVGIS PV; KPX mainland monthly hourly SMP, perturbed; repeated demand/GBM",
+      "sha256": "39f4bf21fe54703c1e00b5a5b85c751fcba557c04eedc194ab068e9f2e3e311e",
+      "hours": 720,
+      "first": "2023-10-01 00:30:00+09:00",
+      "last": "2023-10-30 23:30:00+09:00"
+    },
+    "november": {
+      "seed": 511,
+      "PV_sha256": "fe8880d80627218a1c3dc96e347039f7a8554c8e568424292d71c22482125c2f",
+      "SMP_text_sha256": "8dfa1b3a51132c14f415c7891134ae3fc62ef27745490a7f6fd80ba1dac05c28",
+      "source": "2023 PVGIS PV; KPX mainland monthly hourly SMP, perturbed; repeated demand/GBM",
+      "sha256": "34243d8eec4332b0a7b8670b5d119533fc498e94e23350c6525ec6e66229bb9e",
+      "hours": 720,
+      "first": "2023-11-01 00:30:00+09:00",
+      "last": "2023-11-30 23:30:00+09:00"
+    },
+    "stress_price": {
+      "parent": "october",
+      "stress": "SMP deviations 2×",
+      "sha256": "89c9118e3aefd7e63605725696b7762176421ec1d9dbefd79acc520dbdb23307",
+      "hours": 720,
+      "first": "2023-10-01 00:30:00+09:00",
+      "last": "2023-10-30 23:30:00+09:00"
+    },
+    "stress_h2": {
+      "parent": "october",
+      "stress": "hydrogen price 0.60×",
+      "sha256": "de61ae00ead0cdfbbe4e68f0f400b304e8ad24a9142809699f23ade7ada6b389",
+      "hours": 720,
+      "first": "2023-10-01 00:30:00+09:00",
+      "last": "2023-10-30 23:30:00+09:00"
+    },
+    "stress_pv": {
+      "parent": "october",
+      "stress": "PV 0.65×",
+      "sha256": "25e3469e2d7a099ef7e8e40c0b0a0139bb90052f29c334b0fa64579422831925",
+      "hours": 720,
+      "first": "2023-10-01 00:30:00+09:00",
+      "last": "2023-10-30 23:30:00+09:00"
+    },
+    "stress_demand": {
+      "parent": "october",
+      "stress": "known daily demand delayed 3 hours",
+      "sha256": "705d50f89a052ef5a822bac11cd25c0bf975f5999de7dcc8146e3d9818b1d9fc",
+      "hours": 720,
+      "first": "2023-10-01 00:30:00+09:00",
+      "last": "2023-10-30 23:30:00+09:00"
+    }
+  },
+  "design": {
+    "specific_energy_kwh_kg": 52,
+    "forecast_hours": 24,
+    "pilot_steps": 2048,
+    "extended_steps": 98304,
+    "fresh_month_seeds": {
+      "october": [
+        10,
+        510
+      ],
+      "november": [
+        11,
+        511
+      ]
+    },
+    "variants": {
+      "soft1": {
+        "stage": "R5.0–R5.1",
+        "tracking_weight": 1
+      },
+      "soft2": {
+        "stage": "R5.1",
+        "tracking_weight": 2
+      },
+      "soft_pv_service": {
+        "stage": "R5.1",
+        "tracking_weight": 2,
+        "pv_service_only": true
+      },
+      "hard_legacy": {
+        "stage": "R5.2",
+        "hard": true
+      },
+      "econ_base": {
+        "stage": "R5.3",
+        "hard": true,
+        "economic": true
+      },
+      "econ_mask_prices": {
+        "stage": "R5.4",
+        "hard": true,
+        "economic": true,
+        "mask_prices": true
+      },
+      "econ_time": {
+        "stage": "R5.4",
+        "hard": true,
+        "economic": true,
+        "features": "time"
+      },
+      "econ_schedule": {
+        "stage": "R5.4",
+        "hard": true,
+        "economic": true,
+        "features": "schedule"
+      },
+      "econ_pv": {
+        "stage": "R5.4",
+        "hard": true,
+        "economic": true,
+        "features": "pv"
+      },
+      "econ_forecast": {
+        "stage": "R5.4",
+        "hard": true,
+        "economic": true,
+        "features": "forecast"
+      }
+    },
+    "terminal_value_krw_per_stored_kwh": 144.49680512519325,
+    "profit_scale_krw": 114076.42509883679
+  },
+  "plant": {
+    "timesteps": 24576,
+    "seeds": [
+      0,
+      42,
+      123
+    ],
+    "episode_hours": 720,
+    "plant_max_kwh": 750,
+    "ess_capacity_kwh": 1000,
+    "soc_initial": 0.5,
+    "soc_min": 0.2,
+    "soc_max": 0.8,
+    "eta_charge": 0.95,
+    "eta_discharge": 0.95,
+    "reward_scales": [
+      10000000,
+      451,
+      1,
+      75
+    ],
+    "obs_scales": [
+      1000,
+      1000,
+      1000,
+      750,
+      750,
+      1,
+      451,
+      200,
+      200,
+      20000
+    ],
+    "demand_profile_kwh": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      250,
+      250,
+      750,
+      550,
+      250,
+      750,
+      750,
+      500,
+      500,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hydrogen_price": {
+      "initial": 16000,
+      "annual_drift": 0,
+      "annual_volatility": 0.45,
+      "hours_per_year": 8760
+    },
+    "cases": {
+      "Base": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "I": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "II": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "III": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "algorithms": {
+      "PPO": {
+        "learning_rate": 0.0003,
+        "batch_size": 64,
+        "clip_range": 0.2,
+        "gae_lambda": 0.95,
+        "gamma": 0.99,
+        "n_steps": 2048,
+        "n_epochs": 10,
+        "policy_kwargs": {
+          "net_arch": [
+            64,
+            64
+          ]
+        }
+      },
+      "SAC": {
+        "learning_rate": 0.0003,
+        "batch_size": 256,
+        "buffer_size": 1000000,
+        "ent_coef": "auto",
+        "gradient_steps": 1,
+        "gamma": 0.99,
+        "train_freq": 1,
+        "learning_starts": 100,
+        "policy_kwargs": {
+          "net_arch": [
+            256,
+            256
+          ]
+        }
+      },
+      "A2C": {
+        "learning_rate": 0.0007,
+        "n_steps": 64,
+        "gae_lambda": 1.0,
+        "ent_coef": 0.01,
+        "gamma": 0.99,
+        "use_rms_prop": true,
+        "policy_kwargs": {
+          "net_arch": [
+            64,
+            64
+          ]
+        }
+      }
+    }
+  }
+}

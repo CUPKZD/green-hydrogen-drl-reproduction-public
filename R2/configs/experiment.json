@@ -1,0 +1,43 @@
+{
+  "device": {
+    "battery_kwh": 1000,
+    "soc_initial": 0.5,
+    "soc_min": 0.2,
+    "soc_max": 0.8,
+    "eta_charge": 0.95,
+    "eta_discharge": 0.95,
+    "electrolyzer_kw": 1000,
+    "battery_kw": 500,
+    "grid_import_kw": 1000,
+    "grid_export_kw": 1000,
+    "dt_hours": 1,
+    "kwh_per_kg": 52
+  },
+  "horizon": 24,
+  "seeds": [
+    0,
+    42,
+    123
+  ],
+  "timesteps": 24576,
+  "ppo": {
+    "learning_rate": 0.0003,
+    "batch_size": 64,
+    "clip_range": 0.2,
+    "gae_lambda": 0.95,
+    "gamma": 0.99,
+    "n_steps": 512,
+    "n_epochs": 10,
+    "policy_kwargs": {
+      "net_arch": [
+        64,
+        64
+      ]
+    }
+  },
+  "profit_scale": 100000,
+  "tracking_weight": {
+    "profit_only": 0,
+    "profit_tracking": 1
+  }
+}

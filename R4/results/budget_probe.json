@@ -1,0 +1,10 @@
+{
+  "steps": 98304,
+  "reference_steps": 24576,
+  "weights": {
+    "budget_x4": 1,
+    "budget_tracking_x4": 2
+  },
+  "seed_block_for_motivation": "july",
+  "initialization": "from_scratch"
+}

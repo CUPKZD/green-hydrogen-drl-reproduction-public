@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>R4 · 绿氢控制变量实验</title>
+<style>
+* {box-sizing:border-box} body {margin:0;background:#f3f7f6;color:#203631;font:16px/1.74 "Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.wrap {width:min(1140px,100% - 42px);margin:auto} header {background:#133e36;color:#fff;padding:39px 0 28px;border-bottom:4px solid #76ab9d}
+header p {color:#dbede7;margin:8px 0} h1,h2 {margin:0;font-weight:750;line-height:1.3} h1 {font-size:clamp(31px,6vw,48px)} h2 {font-size:26px;margin-bottom:14px}
+nav,.refs {display:flex;gap:9px 19px;flex-wrap:wrap} nav {margin-top:17px} nav a {color:#d7efe7} a {color:#075c51;text-underline-offset:.22em}
+section {margin:23px 0;padding:clamp(18px,4vw,32px);background:white;border:1px solid #d9e7e3;border-radius:10px}
+.lead {font-size:20px;font-weight:650;margin-top:0} .note,figcaption {font-size:14px;color:#42605a}
+.table-wrap {overflow:auto;margin:12px 0} table {width:100%;border-collapse:collapse;font-size:14px}
+th,td {text-align:right;padding:10px 8px;border-bottom:1px solid #e1ece8;vertical-align:middle} td,tbody th {white-space:nowrap}
+thead {background:#e6f1ed;color:#17483c} tbody tr:nth-child(even) {background:#f4f8f7} th:first-child,td:first-child {text-align:left}
+figure {margin:22px 0 10px} figure img {display:block;width:100%;height:auto} figcaption {margin-top:5px}
+@media(max-width:680px) {.wrap {width:calc(100% - 24px)} table {min-width:620px}}
+@media print {body {background:white} header {background:white;color:#143e36} header p {color:#203631} nav {display:none} tr,figure {break-inside:avoid}}
+</style></head><body>
+<header><div class="wrap"><h1>R4 绿氢调度控制变量实验</h1><p>从 R3 原论文公式出发，逐项定位影响调度结果的机制</p>
+<nav><a href="#stages">阶梯修正</a><a href="#single">单因素</a><a href="#algorithms">三算法</a><a href="#follow">追加对照</a><a href="#economy">价格压力测试</a></nav></div></header>
+<main class="wrap">
+<section><p class="lead">同样的训练预算下，PPO 的有需求时达标率从 R3 的 0.0% 升至 R4.5 的 36.4%。相邻步骤中，加入 需求 修正后的需求误差降幅最大。</p>
+<p>共完成 48 次新训练。6 月训练、7 月验证、8–9 月冻结测试，每块 720 h，三个相同种子。主实验每次 24,576 步。预算对照从头训练到 98,304 步。</p></section>
+<section id="stages"><h2>PPO 阶梯修正</h2><div class="table-wrap"><table><thead><tr><th scope="col">版本</th><th scope="col">新增修正</th><th scope="col">需求 MAE（kWh）</th><th scope="col">需求达标率</th><th scope="col">需求覆盖率</th><th scope="col">无需求用电（kWh）</th><th scope="col">光伏直供（kWh）</th><th scope="col">净利（百万 KRW）</th></tr></thead><tbody><tr><th scope="row">R3</th><td>R3 原式</td><td>505.6</td><td>0.0%</td><td>0.0%</td><td>0</td><td>0</td><td>21.14</td></tr><tr><th scope="row">R4.1</th><td>产氢</td><td>484.9</td><td>0.0%</td><td>4.1%</td><td>426</td><td>5,994</td><td>21.81</td></tr><tr><th scope="row">R4.2</th><td>需求</td><td>202.3</td><td>12.7%</td><td>60.3%</td><td>0</td><td>70,918</td><td>30.69</td></tr><tr><th scope="row">R4.3</th><td>光伏</td><td>98.5</td><td>38.6%</td><td>97.1%</td><td>1,556</td><td>90,335</td><td>41.71</td></tr><tr><th scope="row">R4.3_cash</th><td>仅加现金流</td><td>98.7</td><td>39.1%</td><td>97.1%</td><td>1,645</td><td>90,463</td><td>41.71</td></tr><tr><th scope="row">R4.4</th><td>价格换算</td><td>98.7</td><td>39.1%</td><td>97.1%</td><td>1,645</td><td>90,463</td><td>41.71</td></tr><tr><th scope="row">R4.5</th><td>SOC</td><td>96.1</td><td>36.4%</td><td>96.6%</td><td>1,239</td><td>89,632</td><td>41.04</td></tr></tbody></table></div>
+<figure><img src="图表/阶梯实验.png" alt="R3 到 R4.5 的需求跟踪误差和达标率"><figcaption>点为三个种子的平均值，线段为种子均值的最小到最大范围。每个种子先对 8 月、9 月取平均。</figcaption></figure>
+<p>需求达标率按正需求小时内误差 ≤10% 计算。需求覆盖率按每小时实际输入和需求的较小值之和除以总需求，避免把无需求用电计为服务。净利用统一的 52 kWh/kg 与进出口记账计算。</p>
+<p>需求项使跟踪误差在所有负荷下都进入奖励。光伏项随后按实际供给电解槽的电量计分，消除了仅光伏上网即可得分的行为。两项修正下固定策略的收益方向和重新学习后的表现都能用下节数据核对。</p>
+</section>
+<section id="single"><h2>从 R3 出发的单因素对照</h2><div class="table-wrap"><table><thead><tr><th scope="col">单因素改动</th><th scope="col">Δ需求 MAE（kWh）</th><th scope="col">Δ达标率（百分点）</th><th scope="col">MAE 下降的种子</th><th scope="col">自身产氢（kg）</th><th scope="col">SOC 不守恒小时</th></tr></thead><tbody><tr><th scope="row">仅产氢</th><td>-20.6</td><td>+0.0</td><td>3/3</td><td>115.3</td><td>3.0</td></tr><tr><th scope="row">仅需求</th><td>-46.4</td><td>+0.0</td><td>3/3</td><td>73.3</td><td>3.0</td></tr><tr><th scope="row">仅光伏</th><td>-146.2</td><td>+2.6</td><td>3/3</td><td>-1,583.3</td><td>6.2</td></tr><tr><th scope="row">仅现金流</th><td>+0.0</td><td>+0.0</td><td>0/3</td><td>72.7</td><td>3.0</td></tr><tr><th scope="row">仅价格换算</th><td>+0.0</td><td>+0.0</td><td>0/3</td><td>72.7</td><td>3.0</td></tr><tr><th scope="row">仅 SOC</th><td>+0.0</td><td>+0.0</td><td>0/3</td><td>72.7</td><td>0.0</td></tr></tbody></table></div>
+<p>固定动作回放中，按需供电相对停机的累计奖励差，在 R3 为 -324.1，按 R4.5 公式评分为 +299.1。各差值在对应环境内计算，规则动作定义相同，SOC 更新可能改变实际储能流量。</p>
+<p>产氢单独修正后的达标率为 0.0%。SOC 单独修正可把逐时储能更新误差消掉，且在 R4.4→R4.5 的相邻比较中用同一需求和价格设置检查其调度影响。</p>
+</section>
+<section id="algorithms"><h2>完整修正后，三算法同预算对比</h2><div class="table-wrap"><table><thead><tr><th scope="col">策略</th><th scope="col">需求 MAE（kWh）</th><th scope="col">达标率</th><th scope="col">总用电（kWh）</th><th scope="col">产氢（kg）</th><th scope="col">无需求用电（kWh）</th><th scope="col">购电（kWh）</th><th scope="col">净利（百万 KRW）</th><th scope="col">训练（秒）</th></tr></thead><tbody><tr><th scope="row">PPO</th><td>96.1</td><td>36.4%</td><td>154,351</td><td>2,968</td><td>1,239</td><td>55,237</td><td>41.04</td><td>28.7</td></tr><tr><th scope="row">SAC</th><td>44.9</td><td>63.0%</td><td>158,701</td><td>3,052</td><td>19,575</td><td>56,903</td><td>42.30</td><td>546.2</td></tr><tr><th scope="row">A2C</th><td>149.5</td><td>35.6%</td><td>143,937</td><td>2,768</td><td>160</td><td>47,742</td><td>39.38</td><td>21.5</td></tr><tr><th scope="row">按需供电</th><td>0.0</td><td>100.0%</td><td>136,500</td><td>2,625</td><td>0</td><td>35,032</td><td>38.00</td><td>—</td></tr><tr><th scope="row">仅光伏供需求</th><td>201.1</td><td>28.0%</td><td>82,209</td><td>1,581</td><td>0</td><td>0</td><td>30.76</td><td>—</td></tr></tbody></table></div>
+<p>R4.5 的三种学习策略中，SAC 的需求达标率最高。按需规则每小时直接以已观测需求设置负荷，用于展示跟踪和购电之间的量级；仅光伏规则固定不使用储能。</p>
+<p>SAC 每块在需求为零时仍用电约 19.6 MWh，占其总用电的 12.3%。因此用电计划的比较同时看达标率、需求误差和无需求用电。</p>
+<figure><img src="图表/三算法学习曲线.png" alt="R4.5 三算法同一目标下训练曲线"><figcaption>三个种子的 10 回合移动均值和范围。用时为并发 CPU 训练的实际墙钟时间。</figcaption></figure>
+</section>
+<section id="follow"><h2>追加对照 · 需求权重与训练预算</h2><div class="table-wrap"><table><thead><tr><th scope="col">设置</th><th scope="col">环境步</th><th scope="col">需求权重</th><th scope="col">需求 MAE（kWh）</th><th scope="col">需求达标率</th><th scope="col">无需求用电（kWh）</th><th scope="col">购电（kWh）</th><th scope="col">净利（百万 KRW）</th></tr></thead><tbody><tr><th scope="row">R4.5 PPO</th><td>24,576</td><td>1</td><td>96.1</td><td>36.4%</td><td>1,239</td><td>55,237</td><td>41.04</td></tr><tr><th scope="row">权重对照</th><td>24,576</td><td>2</td><td>70.4</td><td>39.8%</td><td>0</td><td>46,345</td><td>39.33</td></tr><tr><th scope="row">预算对照</th><td>98,304</td><td>1</td><td>87.2</td><td>38.9%</td><td>0</td><td>46,845</td><td>39.25</td></tr><tr><th scope="row">预算对照</th><td>98,304</td><td>2</td><td>34.5</td><td>57.8%</td><td>0</td><td>48,815</td><td>39.20</td></tr></tbody></table></div>
+<p>7 月验证时，R4.5 PPO 的需求达标率为 45.1%，无需求用电约 428 kWh。需求权重从 1 调到 2 后，再分别将两种权重加长训练，以区分目标权重和样本预算的影响。</p>
+<p>8–9 月测试中，权重 1 延长训练后的达标率为 38.9%。权重 2 延长训练后的达标率为 57.8%，平均误差为 34.5 kWh。这个预算收益随需求权重变化。</p>
+<figure><img src="图表/72小时调度.png" alt="R4.5 三算法及追加 PPO 的 72 小时调度"><figcaption>8 月第 480–551 小时，固定种子 42。纵轴为当小时电解槽输入。</figcaption></figure>
+</section>
+<section id="economy"><h2>价格压力测试</h2><div class="table-wrap"><table><thead><tr><th scope="col">7 月氢价倍数</th><th scope="col">直接比较触发率</th><th scope="col">换算后触发率</th></tr></thead><tbody><tr><th scope="row">0.30×</th><td>100.0%</td><td>0.0%</td></tr><tr><th scope="row">0.60×</th><td>100.0%</td><td>66.9%</td></tr><tr><th scope="row">1.00×</th><td>100.0%</td><td>100.0%</td></tr></tbody></table></div>
+<p>原始价格范围内两种门控均全开。按固定按需动作回放，降低氢价后才出现门控差异。表中结果衡量门控条件对价格的响应，策略没有针对低价重新训练。</p>
+</section>
+<section><h2>核对与数据</h2>
+<p>核查 138,240 个评估小时的电量平衡、训练分项和回合指标，重新加载所有新模型复算 1,152 个首日小时。输入与 R3 清单的 SHA-256 一致。净利与产氢均基于代理数据及 52 kWh/kg 假设。</p>
+<div class="refs"><a href="README.md">实验方法</a><a href="../R3/结果报告.html">R3 对照报告</a><a href="results/metrics.csv">逐种子、逐月指标</a><a href="results/matched_differences.csv">配对差值</a><a href="results/fixed_action_replay.csv">固定动作回放</a><a href="results/price_stress.csv">压力测试明细</a><a href="results/audit.json">核对结果</a></div></section>
+</main></body></html>

@@ -1,0 +1,18 @@
+{
+  "R1": {
+    "original_linear_hours_verified": 45360,
+    "max_abs_difference": 0.0,
+    "evaluated_episodes_including_fixed_action_replay": 333,
+    "power_balance_max_abs_kw": 1.1368683772161603e-13,
+    "soc_update_max_abs": 8.326672684688674e-17,
+    "profit_max_abs_krw": 9.313225746154785e-10
+  },
+  "R2": {
+    "original_linear_hours_verified": 24480,
+    "max_abs_difference": 2.980117796980153e-08,
+    "evaluated_episodes_including_fixed_action_replay": 5460,
+    "power_balance_max_abs_kw": 1.1368683772161603e-13,
+    "soc_update_max_abs": 5.551115123125783e-17,
+    "profit_max_abs_krw": 9.313225746154785e-10
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "specific_energy_kwh_kg": 52,
+  "forecast_hours": 24,
+  "pilot_steps": 2048,
+  "extended_steps": 98304,
+  "fresh_month_seeds": {"october": [10, 510], "november": [11, 511]},
+  "variants": {
+    "soft1": {"stage": "R5.0–R5.1", "tracking_weight": 1},
+    "soft2": {"stage": "R5.1", "tracking_weight": 2},
+    "soft_pv_service": {"stage": "R5.1", "tracking_weight": 2, "pv_service_only": true},
+    "hard_legacy": {"stage": "R5.2", "hard": true},
+    "econ_base": {"stage": "R5.3", "hard": true, "economic": true},
+    "econ_mask_prices": {"stage": "R5.4", "hard": true, "economic": true, "mask_prices": true},
+    "econ_time": {"stage": "R5.4", "hard": true, "economic": true, "features": "time"},
+    "econ_schedule": {"stage": "R5.4", "hard": true, "economic": true, "features": "schedule"},
+    "econ_pv": {"stage": "R5.4", "hard": true, "economic": true, "features": "pv"},
+    "econ_forecast": {"stage": "R5.4", "hard": true, "economic": true, "features": "forecast"}
+  }
+}

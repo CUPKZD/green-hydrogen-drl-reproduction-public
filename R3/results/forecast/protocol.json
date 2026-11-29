@@ -1,0 +1,43 @@
+{
+  "settings": {
+    "histories": [
+      48,
+      120,
+      240,
+      720
+    ],
+    "forecast_horizon": 48,
+    "lookback": 24,
+    "hidden_size": 32,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "epochs": 100,
+    "seed": 42
+  },
+  "seeds": [
+    0,
+    42,
+    123
+  ],
+  "epochs": 100,
+  "training_end_exclusive": "2023-07-01 Asia/Seoul",
+  "split_row": 4335,
+  "origins": [
+    4335,
+    4383,
+    4431,
+    4479,
+    4527,
+    4575,
+    4623,
+    4671,
+    4719,
+    4767,
+    4815,
+    4863,
+    4911,
+    4959,
+    5007
+  ],
+  "note": "Standalone validation. Forecast not fed into 10-D DRL state; paper does not specify forecast-state mapping."
+}

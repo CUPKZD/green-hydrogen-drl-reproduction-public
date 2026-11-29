@@ -1,0 +1,69 @@
+{
+  "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/seriescalc?lat=35.02&lon=126.72&startyear=2023&endyear=2023&pvcalculation=1&peakpower=1000&loss=14&angle=30&aspect=0&raddatabase=PVGIS-ERA5&outputformat=json",
+  "source": "European Commission JRC PVGIS 5.3 / ERA5",
+  "raw_saved_utc": "2026-10-24T14:27:24.565796+00:00",
+  "raw_sha256": "1e1a981b492aa1870db71374a3d20e70973e19aa92a03908da7c68004afad853",
+  "location": {
+    "latitude": 35.02,
+    "longitude": 126.72,
+    "meaning": "assumed Naju-area location, not verified paper site"
+  },
+  "pv_system_assumptions": {
+    "peakpower_kwp": 1000,
+    "loss_percent": 14,
+    "tilt_degrees": 30,
+    "aspect_south_degrees": 0
+  },
+  "timezone": "Asia/Seoul (UTC+09:00), source time is UTC",
+  "conversion": "P in W / 1000 -> kW; retain source minutes, no interpolation",
+  "synthetic_columns": [
+    "h2_demand_kw",
+    "buy_price_krw_kwh",
+    "sell_price_krw_kwh",
+    "h2_price_krw_kg"
+  ],
+  "rec_proxy_krw_kwh": 35,
+  "blocks": {
+    "train": {
+      "first": "2023-06-01 00:30:00+09:00",
+      "last": "2023-06-30 23:30:00+09:00",
+      "rows": 720,
+      "proxy_seed": 42,
+      "sha256": "58f0399a1c5032782ec9349e20c1d97927a7d55168a4362aad6298a41cc70e9d"
+    },
+    "test_2026": {
+      "first": "2023-07-01 00:30:00+09:00",
+      "last": "2023-07-30 23:30:00+09:00",
+      "rows": 720,
+      "proxy_seed": 2026,
+      "sha256": "0507fd757d97905fbc7d76e96ab7750ebf8cdeba58e01705afff55a68d0eec84"
+    },
+    "test_2027": {
+      "first": "2023-08-01 00:30:00+09:00",
+      "last": "2023-08-30 23:30:00+09:00",
+      "rows": 720,
+      "proxy_seed": 2027,
+      "sha256": "bdbb4c98c2461122fd4d8d71534dea9869e28f0e5967ae81f13e5d18db6c82c0"
+    },
+    "test_2028": {
+      "first": "2023-09-01 00:30:00+09:00",
+      "last": "2023-09-30 23:30:00+09:00",
+      "rows": 720,
+      "proxy_seed": 2028,
+      "sha256": "92f57a44c31fbd6d4595c482bdcb2b472876564defa90664f3415ae0a8dd77a4"
+    }
+  },
+  "electricity_price": {
+    "institution": "Korea Power Exchange (KPX)",
+    "source_url": "https://www.kpx.or.kr/boardDownload.es?bid=0045&list_no=72149&seq=2",
+    "document": "2023 Power Market Statistics, published March 2024",
+    "pdf_page": 51,
+    "printed_page": 97,
+    "table": "4-2-2 Mainland System Marginal Price by Hour",
+    "source_pdf_sha256": "6df32148d85d70a4f7898f09d26be0eafc7d37d6dcd55e5aa778b78af90e8bdc",
+    "profiles_sha256": "30c3e9328a8c6d1174a30e2e8ad8a2d58cebc35ad85c9c83c6821e9c5c266926",
+    "method": "Repeat published month/hour mean; add independent N(0,4^2) daily hourly noise with seed+10000. Sell = buy + assumed REC 35.",
+    "time_mapping_assumption": "KPX trading hour 1 covers 00:00-01:00; local PV :30 maps to hour+1.",
+    "limitation": "Statistically grounded proxy, not original daily/hourly historical SMP or plant tariff."
+  }
+}

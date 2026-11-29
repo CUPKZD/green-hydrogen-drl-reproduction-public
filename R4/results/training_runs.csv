@@ -1,0 +1,49 @@
+variant,algorithm,seed,timesteps,changes,tracking_weight,training_seconds,updates
+R4.1,PPO,0,24576,['hydrogen'],1.0,27.459803199999442,120
+R4.1,PPO,42,24576,['hydrogen'],1.0,27.380850399997144,120
+R4.1,PPO,123,24576,['hydrogen'],1.0,27.85268150000047,120
+R4.2,PPO,0,24576,"['hydrogen', 'tracking']",1.0,27.48850980000134,120
+R4.2,PPO,42,24576,"['hydrogen', 'tracking']",1.0,27.253800799997407,120
+R4.2,PPO,123,24576,"['hydrogen', 'tracking']",1.0,27.384809499999392,120
+R4.3,PPO,0,24576,"['hydrogen', 'tracking', 'renewable']",1.0,28.301482700000633,120
+R4.3,PPO,42,24576,"['hydrogen', 'tracking', 'renewable']",1.0,28.458533400000306,120
+R4.3,PPO,123,24576,"['hydrogen', 'tracking', 'renewable']",1.0,27.976351900004374,120
+R4.3_cash,PPO,0,24576,"['hydrogen', 'tracking', 'renewable', 'cash']",1.0,28.540526600001613,120
+R4.3_cash,PPO,42,24576,"['hydrogen', 'tracking', 'renewable', 'cash']",1.0,27.92134950000036,120
+R4.3_cash,PPO,123,24576,"['hydrogen', 'tracking', 'renewable', 'cash']",1.0,28.055731399996148,120
+R4.4,PPO,0,24576,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate']",1.0,28.81113180000102,120
+R4.4,PPO,42,24576,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate']",1.0,28.726538599999913,120
+R4.4,PPO,123,24576,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate']",1.0,28.79621930000576,120
+R4.5,PPO,0,24576,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",1.0,29.12097740000172,120
+R4.5,PPO,42,24576,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",1.0,28.56885400000465,120
+R4.5,PPO,123,24576,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",1.0,28.478161200000613,120
+only_tracking,PPO,0,24576,['tracking'],1.0,36.633276900000055,120
+only_tracking,PPO,42,24576,['tracking'],1.0,36.35452930000611,120
+only_tracking,PPO,123,24576,['tracking'],1.0,35.87462180000148,120
+only_renewable,PPO,0,24576,['renewable'],1.0,36.02613530000235,120
+only_renewable,PPO,42,24576,['renewable'],1.0,36.076504399999976,120
+only_renewable,PPO,123,24576,['renewable'],1.0,36.471109400001296,120
+only_cash,PPO,0,24576,['cash'],1.0,33.90943630000402,120
+only_cash,PPO,42,24576,['cash'],1.0,34.79308960000344,120
+only_cash,PPO,123,24576,['cash'],1.0,34.62652679999883,120
+only_gate,PPO,0,24576,['gate'],1.0,34.99844949999533,120
+only_gate,PPO,42,24576,['gate'],1.0,34.06206199999724,120
+only_gate,PPO,123,24576,['gate'],1.0,33.778650400003244,120
+only_soc,PPO,0,24576,['soc'],1.0,34.331201499997405,120
+only_soc,PPO,42,24576,['soc'],1.0,33.544777299997804,120
+only_soc,PPO,123,24576,['soc'],1.0,33.044716999997036,120
+R4.5,SAC,0,24576,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",1.0,549.3422229999996,24476
+R4.5,SAC,42,24576,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",1.0,540.4987862000053,24476
+R4.5,SAC,123,24576,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",1.0,548.7677554000038,24476
+R4.5,A2C,0,24576,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",1.0,21.49150820000068,384
+R4.5,A2C,42,24576,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",1.0,21.52302469999995,384
+R4.5,A2C,123,24576,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",1.0,21.432727799998247,384
+tracking_probe,PPO,0,24576,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",2.0,36.935054699999455,120
+tracking_probe,PPO,42,24576,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",2.0,36.740307699998084,120
+tracking_probe,PPO,123,24576,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",2.0,37.07403769999655,120
+budget_x4,PPO,0,98304,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",1.0,106.56669740000507,480
+budget_x4,PPO,42,98304,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",1.0,107.5742742999937,480
+budget_x4,PPO,123,98304,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",1.0,107.60727050000423,480
+budget_tracking_x4,PPO,0,98304,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",2.0,104.8688317000051,480
+budget_tracking_x4,PPO,42,98304,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",2.0,106.94455230000312,480
+budget_tracking_x4,PPO,123,98304,"['hydrogen', 'tracking', 'renewable', 'cash', 'gate', 'soc']",2.0,106.0827105999997,480

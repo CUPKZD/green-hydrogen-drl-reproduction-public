@@ -1,0 +1,18 @@
+{
+  "specific_energy_kwh_kg": 52,
+  "validation_block": "july",
+  "heldout_blocks": ["august", "september"],
+  "variants": {
+    "R4.1": ["hydrogen"],
+    "R4.2": ["hydrogen", "tracking"],
+    "R4.3": ["hydrogen", "tracking", "renewable"],
+    "R4.3_cash": ["hydrogen", "tracking", "renewable", "cash"],
+    "R4.4": ["hydrogen", "tracking", "renewable", "cash", "gate"],
+    "R4.5": ["hydrogen", "tracking", "renewable", "cash", "gate", "soc"],
+    "only_tracking": ["tracking"],
+    "only_renewable": ["renewable"],
+    "only_cash": ["cash"],
+    "only_gate": ["gate"],
+    "only_soc": ["soc"]
+  }
+}

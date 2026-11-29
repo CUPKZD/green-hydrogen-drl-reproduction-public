@@ -1,0 +1,218 @@
+{
+  "baseline": {
+    "timesteps": 24576,
+    "seeds": [
+      0,
+      42,
+      123
+    ],
+    "episode_hours": 720,
+    "plant_max_kwh": 750,
+    "ess_capacity_kwh": 1000,
+    "soc_initial": 0.5,
+    "soc_min": 0.2,
+    "soc_max": 0.8,
+    "eta_charge": 0.95,
+    "eta_discharge": 0.95,
+    "reward_scales": [
+      10000000,
+      451,
+      1,
+      75
+    ],
+    "obs_scales": [
+      1000,
+      1000,
+      1000,
+      750,
+      750,
+      1,
+      451,
+      200,
+      200,
+      20000
+    ],
+    "demand_profile_kwh": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      250,
+      250,
+      750,
+      550,
+      250,
+      750,
+      750,
+      500,
+      500,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hydrogen_price": {
+      "initial": 16000,
+      "annual_drift": 0,
+      "annual_volatility": 0.45,
+      "hours_per_year": 8760
+    },
+    "cases": {
+      "Base": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "I": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "II": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "III": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "algorithms": {
+      "PPO": {
+        "learning_rate": 0.0003,
+        "batch_size": 64,
+        "clip_range": 0.2,
+        "gae_lambda": 0.95,
+        "gamma": 0.99,
+        "n_steps": 2048,
+        "n_epochs": 10,
+        "policy_kwargs": {
+          "net_arch": [
+            64,
+            64
+          ]
+        }
+      },
+      "SAC": {
+        "learning_rate": 0.0003,
+        "batch_size": 256,
+        "buffer_size": 1000000,
+        "ent_coef": "auto",
+        "gradient_steps": 1,
+        "gamma": 0.99,
+        "train_freq": 1,
+        "learning_starts": 100,
+        "policy_kwargs": {
+          "net_arch": [
+            256,
+            256
+          ]
+        }
+      },
+      "A2C": {
+        "learning_rate": 0.0007,
+        "n_steps": 64,
+        "gae_lambda": 1.0,
+        "ent_coef": 0.01,
+        "gamma": 0.99,
+        "use_rms_prop": true,
+        "policy_kwargs": {
+          "net_arch": [
+            64,
+            64
+          ]
+        }
+      }
+    }
+  },
+  "design": {
+    "specific_energy_kwh_kg": 52,
+    "validation_block": "july",
+    "heldout_blocks": [
+      "august",
+      "september"
+    ],
+    "variants": {
+      "R4.1": [
+        "hydrogen"
+      ],
+      "R4.2": [
+        "hydrogen",
+        "tracking"
+      ],
+      "R4.3": [
+        "hydrogen",
+        "tracking",
+        "renewable"
+      ],
+      "R4.3_cash": [
+        "hydrogen",
+        "tracking",
+        "renewable",
+        "cash"
+      ],
+      "R4.4": [
+        "hydrogen",
+        "tracking",
+        "renewable",
+        "cash",
+        "gate"
+      ],
+      "R4.5": [
+        "hydrogen",
+        "tracking",
+        "renewable",
+        "cash",
+        "gate",
+        "soc"
+      ],
+      "only_tracking": [
+        "tracking"
+      ],
+      "only_renewable": [
+        "renewable"
+      ],
+      "only_cash": [
+        "cash"
+      ],
+      "only_gate": [
+        "gate"
+      ],
+      "only_soc": [
+        "soc"
+      ]
+    }
+  },
+  "data_hashes": {
+    "train": "574c3ed940ce418f4862d88ac78f4642392f1b01a6eefce15572b21de9f95b29",
+    "july": "40c19bd7704bf04c19c71bfb7fea088146031748aa310091e314dc365258b63a",
+    "august": "d5972eb63dd457bb30e113c2ae79cd880cd330ac0aac1547e36b364e1235f835",
+    "september": "58585ceaadc2e10f5da1abc645698efa7408ca22c90eef52e0cea596ae88c9be"
+  },
+  "runtime": {
+    "gymnasium": "1.3.0",
+    "stable-baselines3": "2.9.0",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0"
+  },
+  "source_hashes": {
+    "R4\\run.py": "1d9bd5f323e5288a6f38435386d3a90765cc857df1db4a5368df248bc9e7fe79",
+    "R4\\controlled_env.py": "3b9bccd86c4dfe76390bad05d243609ea79400fc1e82104e458e2c1a3f89053b",
+    "R4\\design.json": "112ef1508ed9191a2b97e3e50bdcc5a74504758d3d27bf227f6cf78b2a8ff222",
+    "R3\\env.py": "fdd2118d62f35f80c3bab244092159917927b6748b611b0399bee61211e2b3eb"
+  }
+}

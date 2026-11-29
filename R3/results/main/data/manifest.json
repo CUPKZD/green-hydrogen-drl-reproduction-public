@@ -1,0 +1,38 @@
+{
+  "train": {
+    "source": "R1/data/train.csv",
+    "source_sha256": "58f0399a1c5032782ec9349e20c1d97927a7d55168a4362aad6298a41cc70e9d",
+    "sha256": "574c3ed940ce418f4862d88ac78f4642392f1b01a6eefce15572b21de9f95b29",
+    "price_seed": 42,
+    "hours": 720,
+    "first": "2023-06-01 00:30:00+09:00",
+    "last": "2023-06-30 23:30:00+09:00"
+  },
+  "july": {
+    "source": "R1/data/test_2026.csv",
+    "source_sha256": "0507fd757d97905fbc7d76e96ab7750ebf8cdeba58e01705afff55a68d0eec84",
+    "sha256": "40c19bd7704bf04c19c71bfb7fea088146031748aa310091e314dc365258b63a",
+    "price_seed": 2026,
+    "hours": 720,
+    "first": "2023-07-01 00:30:00+09:00",
+    "last": "2023-07-30 23:30:00+09:00"
+  },
+  "august": {
+    "source": "R1/data/test_2027.csv",
+    "source_sha256": "bdbb4c98c2461122fd4d8d71534dea9869e28f0e5967ae81f13e5d18db6c82c0",
+    "sha256": "d5972eb63dd457bb30e113c2ae79cd880cd330ac0aac1547e36b364e1235f835",
+    "price_seed": 2027,
+    "hours": 720,
+    "first": "2023-08-01 00:30:00+09:00",
+    "last": "2023-08-30 23:30:00+09:00"
+  },
+  "september": {
+    "source": "R1/data/test_2028.csv",
+    "source_sha256": "92f57a44c31fbd6d4595c482bdcb2b472876564defa90664f3415ae0a8dd77a4",
+    "sha256": "58585ceaadc2e10f5da1abc645698efa7408ca22c90eef52e0cea596ae88c9be",
+    "price_seed": 2028,
+    "hours": 720,
+    "first": "2023-09-01 00:30:00+09:00",
+    "last": "2023-09-30 23:30:00+09:00"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "runs": 18,
+  "episodes_per_run": 34,
+  "evaluation_hours": 54720,
+  "maximum_balance_error_kwh": 0.0,
+  "maximum_eq13_error_kg": 3.552713678800501e-15,
+  "maximum_reward_error": 2.220446049250313e-16,
+  "negative_eq13_hours": 3716,
+  "replayed_model_hours": 432
+}
